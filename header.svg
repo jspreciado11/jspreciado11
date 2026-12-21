@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
+  <style>
+    .t { font: 700 40px ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; fill: #e6edf3; }
+    .cur { animation: blink 1s steps(1) infinite; }
+    .snake { animation: crawl 9s steps(90) infinite; }
+    .s { animation: wig 0.8s steps(2) infinite; }
+    @keyframes crawl { from { transform: translateX(-240px); } to { transform: translateX(820px); } }
+    @keyframes wig { 0%,100% { transform: translateY(0); } 25% { transform: translateY(-8px); } 50% { transform: translateY(0); } 75% { transform: translateY(8px); } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="#21262d"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="200" rx="12" fill="#0d1117"/>
+  <rect width="800" height="200" rx="12" fill="url(#grid)"/>
+
+  <text x="400" y="85" text-anchor="middle" class="t">Hi, I'm JonesDev<tspan class="cur">_</tspan></text>
+
+  <!-- 2D pixel snake: tail (left) to head (right), each block bobs out of phase to slither -->
+  <g class="snake">
+    <g class="s" style="animation-delay:-0.0s"><rect x="0"   y="135" width="16" height="16" fill="#0e4429"/></g>
+    <g class="s" style="animation-delay:-0.1s"><rect x="18"  y="135" width="16" height="16" fill="#0e4429"/></g>
+    <g class="s" style="animation-delay:-0.2s"><rect x="36"  y="135" width="16" height="16" fill="#006d32"/></g>
+    <g class="s" style="animation-delay:-0.3s"><rect x="54"  y="135" width="16" height="16" fill="#006d32"/></g>
+    <g class="s" style="animation-delay:-0.4s"><rect x="72"  y="135" width="16" height="16" fill="#006d32"/></g>
+    <g class="s" style="animation-delay:-0.5s"><rect x="90"  y="135" width="16" height="16" fill="#26a641"/></g>
+    <g class="s" style="animation-delay:-0.6s"><rect x="108" y="135" width="16" height="16" fill="#26a641"/></g>
+    <g class="s" style="animation-delay:-0.7s"><rect x="126" y="135" width="16" height="16" fill="#26a641"/></g>
+    <g class="s" style="animation-delay:-0.8s"><rect x="144" y="135" width="16" height="16" fill="#39d353"/></g>
+    <g class="s" style="animation-delay:-0.9s"><rect x="162" y="135" width="16" height="16" fill="#39d353"/></g>
+    <g class="s" style="animation-delay:-1.0s">
+      <rect x="180" y="133" width="20" height="20" fill="#39d353"/>
+      <rect x="192" y="137" width="4" height="4" fill="#0d1117"/>
+      <rect x="192" y="145" width="4" height="4" fill="#0d1117"/>
+      <rect x="200" y="142" width="6" height="2" fill="#f85149"/>
+    </g>
+  </g>
+</svg>

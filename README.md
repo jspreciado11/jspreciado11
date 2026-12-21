@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=180&section=header&text=Hi,%20I'm%20JonesDev&fontSize=42&animation=fadeIn&fontAlignY=35" width="100%"/>
+<img src="./header.svg" width="100%" alt="Hi, I'm JonesDev"/>
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=36BCF7&center=true&vCenter=true&width=500&lines=Django+Developer+%F0%9F%90%8D;Python+%7C+REST+APIs+%7C+PostgreSQL;Building+clean%2C+scalable+web+apps;Open+to+work+%F0%9F%9A%80" />
