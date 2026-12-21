@@ -38,5 +38,3 @@
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jspreciado11/jspreciado11/output/github-snake-dark.svg" />
   <img alt="contribution snake" src="https://raw.githubusercontent.com/jspreciado11/jspreciado11/output/github-snake.svg" />
 </picture>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=footer" width="100%"/>
