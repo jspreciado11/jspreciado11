@@ -1,13 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
+  <!--
+    12s loop. Typing: char i appears at 0.5s + 0.15s*i.
+    Snake head moves 160px/s = one 24px char per 0.15s, reaching char i at 5.0s + 0.15s*i,
+    so every char is visible for the same 4.5s and one keyframe set + per-char delay covers all.
+  -->
   <style>
-    .t { font: 700 40px ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; fill: #e6edf3; }
-    .cur { animation: blink 1s steps(1) infinite; }
-    .snake { animation: crawl 9s steps(90) infinite; }
-    .s { animation: wig 0.8s steps(2) infinite; }
-    @keyframes crawl { from { transform: translateX(-240px); } to { transform: translateX(820px); } }
-    @keyframes wig { 0%,100% { transform: translateY(0); } 25% { transform: translateY(-8px); } 50% { transform: translateY(0); } 75% { transform: translateY(8px); } }
+    .c { font: 700 40px ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; fill: #e6edf3; opacity: 0;
+         animation: eat 12s linear infinite; }
+    @keyframes eat { 0%, 4.16% { opacity: 0; } 4.17%, 41.66% { opacity: 1; } 41.67%, 100% { opacity: 0; } }
+
+    .cmove { animation: cmove 12s linear infinite; }
+    @keyframes cmove { 0% { transform: translateX(0); }
+                       4.1667% { transform: translateX(0); animation-timing-function: steps(16, start); }
+                       24.1667%, 100% { transform: translateX(384px); } }
+    .ceat { animation: ceat 12s linear infinite; }
+    @keyframes ceat { 0%, 61.66% { opacity: 1; } 61.67%, 100% { opacity: 0; } }
+    .cblink { animation: blink 0.8s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+    .snake { animation: crawl 12s linear infinite; }
+    @keyframes crawl { 0%, 29.1667% { transform: translateX(-220px); } 83.3333%, 100% { transform: translateX(820px); } }
+    .s { animation: wig 0.6s steps(2) infinite; }
+    @keyframes wig { 0%,100% { transform: translateY(0); } 25% { transform: translateY(-6px); } 50% { transform: translateY(0); } 75% { transform: translateY(6px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .c { opacity: 1; }
+      .snake, .cmove { display: none; }
+    }
   </style>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -18,25 +38,46 @@
   <rect width="800" height="200" rx="12" fill="#0d1117"/>
   <rect width="800" height="200" rx="12" fill="url(#grid)"/>
 
-  <text x="400" y="85" text-anchor="middle" class="t">Hi, I'm JonesDev<tspan class="cur">_</tspan></text>
+  <!-- "Hi, I'm JonesDev": one char per 24px cell, centred at 220 + 24*i -->
+  <g text-anchor="middle">
+    <text class="c" x="220" y="112" style="animation-delay:0s">H</text>
+    <text class="c" x="244" y="112" style="animation-delay:0.15s">i</text>
+    <text class="c" x="268" y="112" style="animation-delay:0.3s">,</text>
+    <text class="c" x="316" y="112" style="animation-delay:0.6s">I</text>
+    <text class="c" x="340" y="112" style="animation-delay:0.75s">'</text>
+    <text class="c" x="364" y="112" style="animation-delay:0.9s">m</text>
+    <text class="c" x="412" y="112" style="animation-delay:1.2s">J</text>
+    <text class="c" x="436" y="112" style="animation-delay:1.35s">o</text>
+    <text class="c" x="460" y="112" style="animation-delay:1.5s">n</text>
+    <text class="c" x="484" y="112" style="animation-delay:1.65s">e</text>
+    <text class="c" x="508" y="112" style="animation-delay:1.8s">s</text>
+    <text class="c" x="532" y="112" style="animation-delay:1.95s">D</text>
+    <text class="c" x="556" y="112" style="animation-delay:2.1s">e</text>
+    <text class="c" x="580" y="112" style="animation-delay:2.25s">v</text>
 
-  <!-- 2D pixel snake: tail (left) to head (right), each block bobs out of phase to slither -->
+    <!-- cursor: follows the typing, blinks, then gets eaten last -->
+    <g class="cmove"><g class="ceat"><g class="cblink">
+      <text x="220" y="112" style="font: 700 40px ui-monospace, SFMono-Regular, Consolas, 'Courier New', monospace; fill: #39d353;">_</text>
+    </g></g></g>
+  </g>
+
+  <!-- 2D pixel snake on the text row: tail (left) to head (right); mouth at local x=200 -->
   <g class="snake">
-    <g class="s" style="animation-delay:-0.0s"><rect x="0"   y="135" width="16" height="16" fill="#0e4429"/></g>
-    <g class="s" style="animation-delay:-0.1s"><rect x="18"  y="135" width="16" height="16" fill="#0e4429"/></g>
-    <g class="s" style="animation-delay:-0.2s"><rect x="36"  y="135" width="16" height="16" fill="#006d32"/></g>
-    <g class="s" style="animation-delay:-0.3s"><rect x="54"  y="135" width="16" height="16" fill="#006d32"/></g>
-    <g class="s" style="animation-delay:-0.4s"><rect x="72"  y="135" width="16" height="16" fill="#006d32"/></g>
-    <g class="s" style="animation-delay:-0.5s"><rect x="90"  y="135" width="16" height="16" fill="#26a641"/></g>
-    <g class="s" style="animation-delay:-0.6s"><rect x="108" y="135" width="16" height="16" fill="#26a641"/></g>
-    <g class="s" style="animation-delay:-0.7s"><rect x="126" y="135" width="16" height="16" fill="#26a641"/></g>
-    <g class="s" style="animation-delay:-0.8s"><rect x="144" y="135" width="16" height="16" fill="#39d353"/></g>
-    <g class="s" style="animation-delay:-0.9s"><rect x="162" y="135" width="16" height="16" fill="#39d353"/></g>
+    <g class="s" style="animation-delay:-0.0s"><rect x="0"   y="91" width="16" height="16" fill="#0e4429"/></g>
+    <g class="s" style="animation-delay:-0.1s"><rect x="18"  y="91" width="16" height="16" fill="#0e4429"/></g>
+    <g class="s" style="animation-delay:-0.2s"><rect x="36"  y="91" width="16" height="16" fill="#006d32"/></g>
+    <g class="s" style="animation-delay:-0.3s"><rect x="54"  y="91" width="16" height="16" fill="#006d32"/></g>
+    <g class="s" style="animation-delay:-0.4s"><rect x="72"  y="91" width="16" height="16" fill="#006d32"/></g>
+    <g class="s" style="animation-delay:-0.5s"><rect x="90"  y="91" width="16" height="16" fill="#26a641"/></g>
+    <g class="s" style="animation-delay:-0.6s"><rect x="108" y="91" width="16" height="16" fill="#26a641"/></g>
+    <g class="s" style="animation-delay:-0.7s"><rect x="126" y="91" width="16" height="16" fill="#26a641"/></g>
+    <g class="s" style="animation-delay:-0.8s"><rect x="144" y="91" width="16" height="16" fill="#39d353"/></g>
+    <g class="s" style="animation-delay:-0.9s"><rect x="162" y="91" width="16" height="16" fill="#39d353"/></g>
     <g class="s" style="animation-delay:-1.0s">
-      <rect x="180" y="133" width="20" height="20" fill="#39d353"/>
-      <rect x="192" y="137" width="4" height="4" fill="#0d1117"/>
-      <rect x="192" y="145" width="4" height="4" fill="#0d1117"/>
-      <rect x="200" y="142" width="6" height="2" fill="#f85149"/>
+      <rect x="180" y="89" width="20" height="20" fill="#39d353"/>
+      <rect x="192" y="93" width="4" height="4" fill="#0d1117"/>
+      <rect x="192" y="101" width="4" height="4" fill="#0d1117"/>
+      <rect x="200" y="98" width="6" height="2" fill="#f85149"/>
     </g>
   </g>
 </svg>
