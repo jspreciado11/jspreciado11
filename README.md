@@ -36,3 +36,10 @@
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jspreciado11/jspreciado11/output/github-snake-dark.svg" />
   <img alt="contribution snake" src="https://raw.githubusercontent.com/jspreciado11/jspreciado11/output/github-snake.svg" />
 </picture>
+
+## 📫 Contact
+I'm open to backend and full-stack Django opportunities. Feel free to reach out!
+
+<p align="left">
+  <a href="mailto:jspreciado.dev@gmail.com"><img src="https://img.shields.io/badge/Gmail-jspreciado.dev%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/></a>
+</p>
