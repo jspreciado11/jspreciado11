@@ -18,7 +18,7 @@
 
 ## 🛠 Tech stack
 <p align="left">
-  <img src="https://skillicons.dev/icons?i=django,python,postgres,git,github,vscode" />
+  <img src="https://skillicons.dev/icons?i=django,python,postgres,html,css,bootstrap,tailwind,git,github,vscode" />
 </p>
 
 <!-- ## 🚀 Featured projects
