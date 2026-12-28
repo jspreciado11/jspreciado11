@@ -27,7 +27,7 @@
 
 ## 📊 GitHub stats
 <p align="center">
-  <img height="160" src="https://github-readme-stats.vercel.app/api?username=jspreciado11&show_icons=true&theme=tokyonight&hide_border=true" />
+  <img height="160" alt="GitHub stats" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=jspreciado11&theme=tokyonight" />
   <img height="160" src="https://streak-stats.demolab.com?user=jspreciado11&theme=tokyonight&hide_border=true" />
 </p>
 
